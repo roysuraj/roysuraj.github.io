@@ -140,6 +140,30 @@
     <meta name="apple-mobile-web-app-title" content="Suraj Roy" />
 
     <script>
+      // Install before the entry module so stale HTML can recover even when Vue never starts.
+      (() => {
+        const page = new URL(location.href);
+        let refreshing = false;
+        function refreshBuild(event) {
+          if (refreshing || page.searchParams.has("_refreshBuild") || navigator.onLine === false) return;
+          if (event.type === "error") {
+            const script = event.target;
+            if (script?.tagName !== "SCRIPT" || script.type !== "module" ||
+                !script.src.startsWith(location.origin + "/chunks/index-")) return;
+          } else {
+            if (!/module script|dynamically imported module|module fetch|preload CSS/i.test(event.payload?.message || "")) return;
+            event.preventDefault();
+          }
+          refreshing = true;
+          const next = new URL(location.href);
+          next.searchParams.set("_refreshBuild", Date.now().toString(36));
+          location.replace(next.href);
+        }
+        window.addEventListener("error", refreshBuild, true);
+        window.addEventListener("vite:preloadError", refreshBuild);
+      })();
+    </script>
+    <script>
       window.addEventListener('click', function() {
         if (window.Howler && window.Howler.ctx && window.Howler.ctx.state === 'suspended') {
           window.Howler.ctx.resume();
@@ -147,10 +171,10 @@
       }, { once: true, passive: true });
     </script>
     <script defer src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-    <script type="module" crossorigin src="/chunks/index-l0z4QniD.js"></script>
+    <script type="module" crossorigin src="/chunks/index-CzBBN6yQ.js"></script>
     <link rel="modulepreload" crossorigin href="/chunks/lnFyu4_T.js">
     <link rel="modulepreload" crossorigin href="/chunks/BcsKbmtj.js">
-    <link rel="stylesheet" crossorigin href="/assets/BDN7sdJH.css">
+    <link rel="stylesheet" crossorigin href="/assets/CueNq3TW.css">
   </head>
   <body class="is-loading">
     <svg style="display: none" viewBox="0 0 56 61" xmlns="http://www.w3.org/2000/svg">
